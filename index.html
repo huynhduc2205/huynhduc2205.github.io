@@ -3,75 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <meta name="theme-color" content="#05070b" />
+  <meta name="theme-color" content="#07090e" />
   <title>Ủng hộ — Giải Mã Dòng Tiền</title>
   <style>
     :root {
-      --bg: #05070b;
-      --bg2: #0b111a;
-      --card: rgba(13, 20, 31, 0.88);
-      --card2: rgba(255, 255, 255, 0.035);
-      --red: #ff2a4b;
-      --red-dim: rgba(255, 42, 75, 0.14);
-      --green: #10e07f;
-      --green-dim: rgba(16, 224, 127, 0.14);
-      --gold: #f7c948;
-      --text: #eef2f7;
-      --muted: #8b98ab;
+      --bg: #06080d;
+      --gold: #e8c56b;
+      --gold-bright: #ffe9b0;
+      --gold-dim: rgba(232, 197, 107, 0.15);
+      --gold-line: rgba(232, 197, 107, 0.36);
+      --emerald: #10d98a;
+      --emerald-dim: rgba(16, 217, 138, 0.13);
+      --crimson: #ff3b5c;
+      --text: #f4f6fa;
+      --muted: #93a0b5;
       --border: rgba(255, 255, 255, 0.09);
-      --radius: 20px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     html, body { min-height: 100%; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 0%, rgba(232, 197, 107, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(16, 217, 138, 0.09), transparent 36%),
+        radial-gradient(circle at 50% 100%, rgba(232, 197, 107, 0.07), transparent 45%),
+        var(--bg);
       color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 0 32px;
+      padding-bottom: 44px;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Nền lưới tài chính + ánh sáng */
-    .bg-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(255, 42, 75, 0.16), transparent 34%),
-        radial-gradient(circle at 88% 18%, rgba(16, 224, 127, 0.13), transparent 32%),
-        radial-gradient(circle at 50% 100%, rgba(247, 201, 72, 0.08), transparent 42%),
-        var(--bg);
-    }
-
-    .bg-grid::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 34px 34px;
-      mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 85%);
-    }
-
-    /* Thanh ticker chạy chữ */
+    /* ===== TICKER ===== */
     .ticker-wrap {
       width: 100%;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
-      background: rgba(5, 7, 11, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(6, 8, 13, 0.94);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 40;
     }
 
     .ticker {
@@ -79,68 +54,83 @@
       gap: 34px;
       white-space: nowrap;
       padding: 9px 0;
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      color: var(--muted);
-      animation: tickerMove 26s linear infinite;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #cbd5e5;
+      animation: tickerMove 28s linear infinite;
       width: max-content;
+      will-change: transform;
     }
 
-    .ticker span b.up { color: var(--green); }
-    .ticker span b.down { color: var(--red); }
-    .ticker span b.gold { color: var(--gold); }
+    .ticker b { color: var(--gold); }
+    .ticker b.up { color: var(--emerald); }
+    .ticker b.down { color: var(--crimson); }
 
     @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
     }
 
     .wrap {
       width: 100%;
-      max-width: 440px;
-      padding: 18px 14px 0;
-      position: relative;
-      z-index: 2;
+      max-width: 460px;
+      padding: 16px 14px 0;
     }
 
-    /* Header thương hiệu */
+    /* ===== BRAND ===== */
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-      padding: 4px 2px;
+      gap: 13px;
+      margin-bottom: 15px;
+      padding: 2px;
     }
 
     .logo-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: radial-gradient(circle at 30% 25%, #2b0a11, #090b10 75%);
-      border: 1px solid rgba(255, 42, 75, 0.45);
-      box-shadow: 0 0 22px rgba(255, 42, 75, 0.22), inset 0 0 12px rgba(255,255,255,0.04);
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #1a140a, #080a0f);
+      border: 1px solid var(--gold-line);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 20px rgba(232, 197, 107, 0.14);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.20) 50%, transparent 65%);
+      transform: translateX(-130%);
+      animation: softShine 5.5s ease-in-out infinite;
+    }
+
+    @keyframes softShine {
+      0%, 55% { transform: translateX(-130%); }
+      75%, 100% { transform: translateX(130%); }
     }
 
     .brand-text h1 {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 900;
-      letter-spacing: 0.3px;
-      line-height: 1.15;
+      letter-spacing: 0.5px;
+      line-height: 1.12;
       text-transform: uppercase;
-      background: linear-gradient(90deg, #fff, #ffd6dc 55%, #ff2a4b);
+      background: linear-gradient(90deg, #fff, #ffe9b0 40%, #e8c56b 72%, #fff);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .brand-text .handle {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 4px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -150,26 +140,19 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      background: var(--emerald);
+      box-shadow: 0 0 9px var(--emerald);
       display: inline-block;
-      animation: pulse 1.6s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.82); }
-    }
-
-    /* Card chính */
+    /* ===== CARD VIP ===== */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 18px 16px 20px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.06);
-      backdrop-filter: blur(16px);
       position: relative;
+      border-radius: 28px;
+      padding: 20px 16px 22px;
+      background: linear-gradient(168deg, rgba(23, 29, 44, 0.97), rgba(9, 12, 20, 0.99));
+      border: 1px solid var(--gold-line);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
     }
 
@@ -178,58 +161,110 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--red), var(--gold), var(--green));
+      background: linear-gradient(90deg, transparent, var(--gold), #fff4cd, var(--gold), transparent);
     }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(232, 197, 107, 0.10), transparent 42%),
+        radial-gradient(circle at 88% 100%, rgba(16, 217, 138, 0.07), transparent 42%);
+      pointer-events: none;
+    }
+
+    .card > * { position: relative; z-index: 2; }
 
     .badge-row {
       display: flex;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
 
     .pill {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 5px 10px;
       border-radius: 999px;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       border: 1px solid var(--border);
-      background: var(--card2);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--muted);
-    }
-
-    .pill.green {
-      color: #7df5bb;
-      border-color: rgba(16, 224, 127, 0.35);
-      background: var(--green-dim);
-    }
-
-    .pill.red {
-      color: #ff9aac;
-      border-color: rgba(255, 42, 75, 0.35);
-      background: var(--red-dim);
     }
 
     .pill.gold {
-      color: var(--gold);
-      border-color: rgba(247, 201, 72, 0.35);
-      background: rgba(247, 201, 72, 0.1);
+      color: var(--gold-bright);
+      border-color: var(--gold-line);
+      background: var(--gold-dim);
     }
 
-    /* Chọn mệnh giá */
-    .section-label {
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      font-weight: 800;
-      margin: 12px 0 8px;
+    .pill.green {
+      color: #a8ffe0;
+      border-color: rgba(16, 217, 138, 0.42);
+      background: var(--emerald-dim);
+    }
+
+    .flatter-box {
+      background: linear-gradient(135deg, rgba(232, 197, 107, 0.12), rgba(16, 217, 138, 0.06));
+      border: 1px solid var(--gold-line);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .tier-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
     }
+
+    .tier-badge {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .tier-title {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--gold-line);
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .tier-msg {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #f2ead8;
+      font-weight: 500;
+    }
+
+    .tier-msg b { color: #fff; font-weight: 800; }
+
+    .section-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #bcc8da;
+      font-weight: 800;
+      margin: 15px 0 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-label span:last-child { color: var(--gold-bright); }
 
     .amount-grid {
       display: grid;
@@ -238,46 +273,49 @@
     }
 
     .chip {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.045);
-      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.045);
+      color: #e9eef7;
       font-weight: 800;
       font-size: 13.5px;
-      padding: 11px 6px;
-      border-radius: 12px;
+      padding: 12px 6px;
+      border-radius: 13px;
       cursor: pointer;
-      transition: 0.18s;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
       text-align: center;
+      font-family: inherit;
     }
 
-    .chip:hover { border-color: rgba(16, 224, 127, 0.5); }
+    .chip:active { transform: scale(0.97); }
 
     .chip.active {
-      background: linear-gradient(135deg, rgba(16, 224, 127, 0.24), rgba(5, 150, 105, 0.18));
-      border-color: var(--green);
-      color: #b8ffdc;
-      box-shadow: 0 0 16px rgba(16, 224, 127, 0.22);
+      background: linear-gradient(135deg, rgba(232, 197, 107, 0.25), rgba(16, 217, 138, 0.15));
+      border-color: var(--gold);
+      color: #fff7dc;
+      box-shadow: 0 0 14px rgba(232, 197, 107, 0.16);
     }
 
     .input-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 9px;
     }
 
     .input-box {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 13px;
+      padding: 9px 10px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
+    .input-box:focus-within { border-color: var(--gold); }
+
     .input-box span {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       font-weight: 700;
       white-space: nowrap;
@@ -288,32 +326,35 @@
       background: transparent;
       border: none;
       outline: none;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 700;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
     }
 
-    .input-box input::placeholder { color: #5f6c7f; font-weight: 500; }
+    .input-box input::placeholder { color: #5e6b7e; font-weight: 500; }
 
-    /* Khung QR */
+    .qr-stage {
+      margin: 18px auto 11px;
+      width: fit-content;
+      padding: 6px;
+      border-radius: 23px;
+      background: linear-gradient(145deg, rgba(232, 197, 107, 0.58), rgba(16, 217, 138, 0.34));
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(232, 197, 107, 0.12);
+    }
+
     .qr-wrap {
-      margin: 16px auto 12px;
       background: #ffffff;
-      border-radius: 20px;
-      padding: 12px;
-      max-width: 286px;
-      box-shadow: 0 12px 34px rgba(16, 224, 127, 0.16), 0 0 0 1px rgba(255,255,255,0.15);
-      position: relative;
-      transition: transform 0.25s ease;
+      border-radius: 18px;
+      padding: 13px;
+      width: 278px;
+      max-width: 77vw;
     }
-
-    .qr-wrap.flash { transform: scale(0.985); }
 
     .qr-wrap img {
       width: 100%;
       display: block;
-      border-radius: 12px;
-      min-height: 180px;
+      border-radius: 8px;
+      min-height: 172px;
       object-fit: contain;
     }
 
@@ -327,19 +368,19 @@
 
     .qr-status {
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      line-height: 1.55;
     }
 
-    .qr-status strong { color: var(--gold); }
+    .qr-status strong { color: var(--gold-bright); }
 
-    /* Bảng thông tin */
     .info {
       background: rgba(255, 255, 255, 0.035);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 6px 14px;
+      padding: 4px 14px;
       margin-bottom: 14px;
     }
 
@@ -368,20 +409,19 @@
     }
 
     .value.stk {
-      color: var(--gold);
+      color: var(--gold-bright);
       font-size: 16.5px;
       letter-spacing: 0.6px;
       font-variant-numeric: tabular-nums;
     }
 
-    .value.memo { color: #9df7cb; }
+    .value.memo { color: #a9ffdc; }
 
-    /* Nút hành động */
     .btn-group {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-bottom: 9px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
 
     button {
@@ -391,25 +431,29 @@
       font-size: 13px;
       padding: 13px 10px;
       border-radius: 13px;
-      transition: 0.18s;
+      transition: transform 0.12s, filter 0.15s;
       color: #fff;
       font-family: inherit;
     }
 
-    .btn-copy {
-      background: linear-gradient(135deg, #10e07f, #059669);
-      box-shadow: 0 8px 20px rgba(16, 224, 127, 0.22);
+    button:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f0d27a, #c79a36);
+      color: #1b1405;
+      box-shadow: 0 8px 20px rgba(232, 197, 107, 0.20);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #16e093, #059669);
       color: #032015;
+      box-shadow: 0 8px 20px rgba(16, 217, 138, 0.20);
     }
 
-    .btn-memo {
-      background: linear-gradient(135deg, #ff2a4b, #b91631);
-      box-shadow: 0 8px 20px rgba(255, 42, 75, 0.22);
-    }
-
-    .btn-share {
-      background: linear-gradient(135deg, #2b3b52, #1a2433);
+    .btn-dark {
+      background: linear-gradient(135deg, #263247, #182131);
       border: 1px solid var(--border);
+      color: #e8eef8;
     }
 
     .tiktok {
@@ -419,70 +463,327 @@
       gap: 8px;
       width: 100%;
       text-decoration: none;
-      color: #fff;
+      color: var(--gold-bright);
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
       padding: 13px;
       border-radius: 13px;
-      background: linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
-      border: 1px solid var(--border);
-      transition: 0.2s;
-      margin-top: 2px;
+      background: rgba(232, 197, 107, 0.08);
+      border: 1px solid var(--gold-line);
+      transition: background 0.15s, transform 0.12s;
+      margin-top: 3px;
     }
 
-    .tiktok:hover { border-color: rgba(255, 42, 75, 0.55); background: rgba(255,42,75,0.12); }
+    .tiktok:active { transform: scale(0.98); }
 
-    button:hover, .tiktok:hover { transform: translateY(-1px); filter: brightness(1.06); }
-    button:active, .tiktok:active { transform: scale(0.98); }
+    /* ===== NÚT MỞ / THU GỌN TẤT CẢ ===== */
+    .toggle-all-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 18px;
+    }
 
-    /* Lời nhắn & cam kết */
-    .manifesto {
-      margin-top: 16px;
+    .toggle-all {
+      background: rgba(232, 197, 107, 0.10);
+      border: 1px solid var(--gold-line);
+      color: var(--gold-bright);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-all:active { transform: scale(0.97); }
+
+    /* ===== ACCORDION ===== */
+    .lux-section {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+
+    .lux-section.open {
+      border-color: var(--gold-line);
+    }
+
+    .lux-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 15px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      transition: background 0.15s;
+    }
+
+    .lux-header:hover { background: rgba(255, 255, 255, 0.03); }
+
+    .lux-header .lux-ico {
+      font-size: 17px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .lux-header .lux-title {
+      flex: 1;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .lux-header .lux-sub {
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      display: block;
+      margin-top: 3px;
+      text-transform: none;
+    }
+
+    .lux-header .lux-arrow {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-line);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      place-items: center;
+      color: var(--gold);
+      font-size: 11px;
+      transition: transform 0.28s ease, background 0.2s;
+      flex-shrink: 0;
+      background: rgba(232, 197, 107, 0.08);
     }
 
-    .m-item {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border);
+    .lux-section.open .lux-arrow {
+      transform: rotate(180deg);
+      background: rgba(232, 197, 107, 0.22);
+    }
+
+    .lux-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      padding: 0 14px;
+    }
+
+    .lux-section.open .lux-body {
+      max-height: 1400px;
+      opacity: 1;
+      padding: 0 14px 15px;
+    }
+
+    /* ===== TIER LIST ===== */
+    .tier-list { display: grid; gap: 8px; }
+
+    .tier-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 11px;
       border-radius: 13px;
-      padding: 10px 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .tier-item .t-ico {
+      font-size: 17px;
+      line-height: 1;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .tier-item .t-main { flex: 1; }
+
+    .tier-item .t-name {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .tier-item .t-amt {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-left: 6px;
+    }
+
+    .tier-item .t-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 3px;
+    }
+
+    .tier-note {
+      margin-top: 10px;
+      font-size: 10.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ===== WHY / STEPS ===== */
+    .why-grid { display: grid; gap: 9px; }
+
+    .why-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .why-item .w-ico {
+      font-size: 17px;
+      flex-shrink: 0;
+      line-height: 1.1;
+    }
+
+    .why-item .w-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .why-item .w-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .steps { display: grid; gap: 9px; }
+
+    .step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 11px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f0d27a, #c79a36);
+      color: #1b1405;
+      font-size: 12px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 11.5px;
+      color: #cdd6e4;
+      line-height: 1.5;
+    }
+
+    .step-text b { color: #fff; }
+
+    /* ===== QUOTE ===== */
+    .vip-quote {
+      margin-top: 18px;
+      padding: 16px 15px;
+      border-radius: 18px;
+      background:
+        linear-gradient(135deg, rgba(232, 197, 107, 0.10), rgba(16, 217, 138, 0.05)),
+        rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--gold-line);
       text-align: center;
     }
 
-    .m-item .ico { font-size: 16px; margin-bottom: 4px; }
-    .m-item .t { font-size: 11px; font-weight: 800; color: var(--text); }
-    .m-item .s { font-size: 10px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .vip-quote .q-mark {
+      font-size: 26px;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .vip-quote .q-text {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #f1e8d5;
+      font-weight: 500;
+    }
+
+    .vip-quote .q-text b { color: var(--gold-bright); }
+
+    .vip-quote .q-sign {
+      margin-top: 9px;
+      font-size: 10.5px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
 
     .quote {
       margin-top: 16px;
       text-align: center;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
       line-height: 1.6;
-      padding: 0 6px;
     }
 
     .quote b { color: var(--gold); }
 
-    /* Toast */
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+      padding: 0 8px;
+    }
+
+    .footer b { color: var(--gold); }
+
+    .footer .line {
+      width: 60px;
+      height: 1px;
+      margin: 12px auto;
+      background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+    }
+
     .toast {
       position: fixed;
       left: 50%;
       bottom: 22px;
       transform: translateX(-50%) translateY(24px);
-      background: #0f1724;
+      background: #121826;
       color: #fff;
-      border: 1px solid var(--green);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+      border: 1px solid var(--gold);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
       padding: 11px 18px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
       opacity: 0;
       pointer-events: none;
-      transition: 0.25s;
+      transition: opacity 0.22s, transform 0.22s;
       z-index: 99;
       white-space: nowrap;
     }
@@ -491,39 +792,52 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    .confetti {
+      position: fixed;
+      width: 8px;
+      height: 12px;
+      z-index: 120;
+      pointer-events: none;
+      border-radius: 2px;
+      animation: confettiFall 1s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker { animation: none; }
+      .logo-box::after { animation: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="bg-grid"></div>
-
-  <!-- Ticker dòng tiền -->
   <div class="ticker-wrap" aria-hidden="true">
     <div class="ticker">
-      <span>📈 GIẢI MÃ DÒNG TIỀN <b class="up">▲ HIỂU DÒNG TIỀN</b></span>
-      <span>💡 KỶ LUẬT &gt; CẢM XÚC</span>
-      <span>🛡️ QUẢN TRỊ RỦI RO TRƯỚC LỢI NHUẬN</span>
-      <span>⚡ DÒNG TIỀN ĐI THEO GIÁ TRỊ <b class="down">▼</b></span>
-      <span>🎯 LÀM CHỦ CUỘC CHƠI <b class="gold">★</b></span>
-      <span>📈 GIẢI MÃ DÒNG TIỀN <b class="up">▲ HIỂU DÒNG TIỀN</b></span>
-      <span>💡 KỶ LUẬT &gt; CẢM XÚC</span>
-      <span>🛡️ QUẢN TRỊ RỦI RO TRƯỚC LỢI NHUẬN</span>
-      <span>⚡ DÒNG TIỀN ĐI THEO GIÁ TRỊ <b class="down">▼</b></span>
-      <span>🎯 LÀM CHỦ CUỘC CHƠI <b class="gold">★</b></span>
+      <span>GIẢI MÃ DÒNG TIỀN <b class="up">• GÓC NHÌN THỊ TRƯỜNG</b></span>
+      <span>QUẢN TRỊ RỦI RO TRƯỚC LỢI NHUẬN <b class="down">•</b></span>
+      <span>NỘI DUNG MANG TÍNH THAM KHẢO <b>◆</b></span>
+      <span>ỦNG HỘ TỰ NGUYỆN — KHÔNG RÀNG BUỘC <b>★</b></span>
+      <span>GIẢI MÃ DÒNG TIỀN <b class="up">• GÓC NHÌN THỊ TRƯỜNG</b></span>
+      <span>QUẢN TRỊ RỦI RO TRƯỚC LỢI NHUẬN <b class="down">•</b></span>
+      <span>NỘI DUNG MANG TÍNH THAM KHẢO <b>◆</b></span>
+      <span>ỦNG HỘ TỰ NGUYỆN — KHÔNG RÀNG BUỘC <b>★</b></span>
     </div>
   </div>
 
   <main class="wrap">
-    <!-- Brand -->
     <header class="brand">
       <div class="logo-box">
-        <!-- Logo nến tài chính SVG -->
         <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="7" y="18" width="5" height="13" rx="1.5" fill="#ff2a4b"/>
-          <line x1="9.5" y1="13" x2="9.5" y2="35" stroke="#ff2a4b" stroke-width="1.8"/>
-          <rect x="17.5" y="11" width="5" height="15" rx="1.5" fill="#10e07f"/>
-          <line x1="20" y1="6" x2="20" y2="30" stroke="#10e07f" stroke-width="1.8"/>
-          <rect x="28" y="7" width="5" height="18" rx="1.5" fill="#f7c948"/>
-          <line x1="30.5" y1="3" x2="30.5" y2="30" stroke="#f7c948" stroke-width="1.8"/>
+          <rect x="7" y="18" width="5" height="13" rx="1.5" fill="#ff3b5c"/>
+          <line x1="9.5" y1="13" x2="9.5" y2="35" stroke="#ff3b5c" stroke-width="1.8"/>
+          <rect x="17.5" y="11" width="5" height="15" rx="1.5" fill="#10d98a"/>
+          <line x1="20" y1="6" x2="20" y2="30" stroke="#10d98a" stroke-width="1.8"/>
+          <rect x="28" y="7" width="5" height="18" rx="1.5" fill="#e8c56b"/>
+          <line x1="30.5" y1="3" x2="30.5" y2="30" stroke="#e8c56b" stroke-width="1.8"/>
         </svg>
       </div>
       <div class="brand-text">
@@ -539,14 +853,23 @@
       <div class="badge-row">
         <span class="pill green">● VietQR Online</span>
         <span class="pill">VPBank</span>
-        <span class="pill red">Napas 247</span>
-        <span class="pill gold">Tự nguyện 100%</span>
+        <span class="pill gold">Napas 247</span>
+        <span class="pill">Tự nguyện 100%</span>
       </div>
 
-      <!-- Chọn mệnh giá -->
+      <div class="flatter-box">
+        <div class="tier-head">
+          <span class="tier-badge" id="tierBadge">🙏 Lời cảm ơn chân thành</span>
+          <span class="tier-title" id="tierTitle">Tự nguyện</span>
+        </div>
+        <div class="tier-msg" id="tierMsg">
+          Cảm ơn <b>Quý vị</b> đã ghé trang. Mỗi sự đồng hành đều là động lực để kênh tiếp tục chia sẻ nội dung miễn phí, rõ ràng và có trách nhiệm.
+        </div>
+      </div>
+
       <div class="section-label">
         <span>1. Chọn mệnh giá ủng hộ</span>
-        <span id="amountLabel" style="color:var(--gold);">Tùy chọn</span>
+        <span id="amountLabel">100.000 ₫</span>
       </div>
 
       <div class="amount-grid" id="amountGrid">
@@ -564,31 +887,32 @@
           <input id="customAmount" type="number" min="0" step="1000" placeholder="Tự nhập..." inputmode="numeric" />
         </div>
         <div class="input-box">
-          <span>Tên bạn</span>
+          <span>Tên (tuỳ chọn)</span>
           <input id="donorName" type="text" maxlength="24" placeholder="Nickname..." />
         </div>
       </div>
 
-      <!-- Mã QR động -->
-      <div class="qr-wrap" id="qrWrap">
-        <img
-          id="qrImg"
-          src="https://img.vietqr.io/image/VPB-0359220504-compact2.png?amount=100000&addInfo=Ung%20ho%20Giai%20Ma%20Dong%20Tien&accountName=HUYNH%20DUC"
-          alt="Mã QR VietQR VPBank - HUYNH DUC - 0359220504"
-          onerror="qrError()"
-        />
-        <div id="qrFallback" class="qr-fallback" style="display:none;">
-          Không tải được mã QR trực tiếp.<br />
-          Vui lòng chuyển khoản thủ công:<br />
-          <b>VPBank • 0359220504 • HUYNH DUC</b>
+      <div class="qr-stage">
+        <div class="qr-wrap">
+          <img
+            id="qrImg"
+            src="https://img.vietqr.io/image/VPB-0359220504-compact2.png?amount=100000&addInfo=Ung%20ho%20Giai%20Ma%20Dong%20Tien&accountName=HUYNH%20DUC"
+            alt="Mã QR VietQR VPBank - HUYNH DUC - 0359220504"
+            onerror="qrError()"
+          />
+          <div id="qrFallback" class="qr-fallback" style="display:none;">
+            Không tải được mã QR trực tiếp.<br />
+            Vui lòng chuyển khoản thủ công:<br />
+            <b>VPBank • 0359220504 • HUYNH DUC</b>
+          </div>
         </div>
       </div>
 
       <p class="qr-status">
-        Quét mã bằng app ngân hàng bất kỳ • Số tiền trên QR: <strong id="qrAmountText">100.000 ₫</strong>
+        Quét hoặc chụp ảnh mã trực tiếp • Số tiền: <strong id="qrAmountText">100.000 ₫</strong><br />
+        Mã QR hiển thị sạch, không có vạch che.
       </p>
 
-      <!-- Thông tin chuyển khoản -->
       <div class="info">
         <div class="row">
           <span class="label">Ngân hàng</span>
@@ -608,46 +932,205 @@
         </div>
       </div>
 
-      <!-- Nút hành động -->
       <div class="btn-group">
-        <button class="btn-copy" type="button" onclick="copyStk()">
-          Copy STK
-        </button>
-        <button class="btn-memo" type="button" onclick="copyMemo()">
-          Copy nội dung
-        </button>
+        <button class="btn-gold" type="button" onclick="copyStk()">Copy STK</button>
+        <button class="btn-emerald" type="button" onclick="copyMemo()">Copy nội dung</button>
       </div>
 
       <div class="btn-group">
-        <button class="btn-share" type="button" onclick="copyAllTransfer()">
-          Copy lệnh CK
-        </button>
-        <button class="btn-share" type="button" onclick="sharePage()">
-          Chia sẻ trang
-        </button>
+        <button class="btn-dark" type="button" onclick="copyAllTransfer()">Copy lệnh CK</button>
+        <button class="btn-dark" type="button" onclick="sharePage()">Chia sẻ trang</button>
       </div>
 
       <a class="tiktok" href="https://www.tiktok.com/@kinhte.toancau99" target="_blank" rel="noopener">
         ▶ Xem kênh TikTok @kinhte.toancau99
       </a>
 
-      <!-- Cam kết / Manifesto -->
-      <div class="manifesto">
-        <div class="m-item">
-          <div class="ico">📊</div>
-          <div class="t">Phân tích</div>
-          <div class="s">Góc nhìn dòng tiền thực tế</div>
+      <!-- Nút mở/thu gọn tất cả -->
+      <div class="toggle-all-row">
+        <button class="toggle-all" id="toggleAllBtn" type="button" onclick="toggleAll()">
+          <span id="toggleAllIcon">▾</span>
+          <span id="toggleAllText">Mở tất cả các mục</span>
+        </button>
+      </div>
+
+      <!-- ACCORDION 1: MỤC ĐÍCH -->
+      <div class="lux-section">
+        <button class="lux-header" type="button" onclick="toggleSection(this)">
+          <span class="lux-ico">📌</span>
+          <span class="lux-title">
+            Mục đích của trang này
+            <span class="lux-sub">Bấm để xem chi tiết</span>
+          </span>
+          <span class="lux-arrow">▾</span>
+        </button>
+        <div class="lux-body">
+          <div class="why-grid">
+            <div class="why-item">
+              <div class="w-ico">📊</div>
+              <div>
+                <div class="w-title">Nơi chia sẻ góc nhìn tham khảo</div>
+                <div class="w-desc">Kênh chia sẻ góc nhìn cá nhân về dòng tiền, thị trường và quản trị rủi ro. Nội dung miễn phí, mang tính tham khảo.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="w-ico">🤝</div>
+              <div>
+                <div class="w-title">Ủng hộ hoàn toàn tự nguyện</div>
+                <div class="w-desc">Bạn chỉ ủng hộ khi thấy nội dung hữu ích với mình. Không có nghĩa vụ, không ràng buộc.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="w-ico">🔒</div>
+              <div>
+                <div class="w-title">Chuyển khoản trực tiếp</div>
+                <div class="w-desc">Khoản ủng hộ đi trực tiếp vào tài khoản cá nhân của người sáng tạo nội dung, không qua trung gian.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="w-ico">💡</div>
+              <div>
+                <div class="w-title">Không phải sản phẩm đầu tư</div>
+                <div class="w-desc">Ủng hộ không đồng nghĩa mua sản phẩm tài chính hay nhận cam kết lợi nhuận.</div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="m-item">
-          <div class="ico">🔒</div>
-          <div class="t">Minh bạch</div>
-          <div class="s">Chuyển trực tiếp VPBank</div>
+      </div>
+
+      <!-- ACCORDION 2: MỨC ĐỒNG HÀNH THAM KHẢO -->
+      <div class="lux-section">
+        <button class="lux-header" type="button" onclick="toggleSection(this)">
+          <span class="lux-ico">☕</span>
+          <span class="lux-title">
+            Mức đồng hành tham khảo
+            <span class="lux-sub">Gợi ý mức ủng hộ — không bắt buộc</span>
+          </span>
+          <span class="lux-arrow">▾</span>
+        </button>
+        <div class="lux-body">
+          <div class="tier-list">
+            <div class="tier-item">
+              <div class="t-ico">☕</div>
+              <div class="t-main">
+                <div class="t-name">Một ly cà phê <span class="t-amt">20.000 ₫</span></div>
+                <div class="t-desc">Lời cảm ơn chân thành vì đã ghé đọc và lắng nghe.</div>
+              </div>
+            </div>
+            <div class="tier-item">
+              <div class="t-ico">📖</div>
+              <div class="t-main">
+                <div class="t-name">Thêm thời gian biên tập <span class="t-amt">50.000 ₫</span></div>
+                <div class="t-desc">Góp phần hỗ trợ thời gian kiểm chứng và chuẩn bị nội dung.</div>
+              </div>
+            </div>
+            <div class="tier-item">
+              <div class="t-ico">🤝</div>
+              <div class="t-main">
+                <div class="t-name">Đồng hành duy trì nội dung <span class="t-amt">100.000 ₫</span></div>
+                <div class="t-desc">Giúp kênh duy trì nội dung miễn phí ổn định hơn.</div>
+              </div>
+            </div>
+            <div class="tier-item">
+              <div class="t-ico">💛</div>
+              <div class="t-main">
+                <div class="t-name">Người bạn lớn của kênh <span class="t-amt">200.000 ₫</span></div>
+                <div class="t-desc">Sự hỗ trợ đáng kể để kênh tiếp tục hoạt động và cải thiện chất lượng.</div>
+              </div>
+            </div>
+            <div class="tier-item">
+              <div class="t-ico">🌟</div>
+              <div class="t-main">
+                <div class="t-name">Ủng hộ đặc biệt <span class="t-amt">500.000 ₫ trở lên</span></div>
+                <div class="t-desc">Xin trân trọng cảm ơn sự đồng hành lớn lao này.</div>
+              </div>
+            </div>
+          </div>
+          <p class="tier-note">
+            Các mức trên chỉ mang tính gợi ý tham khảo. Mọi khoản ủng hộ đều tự nguyện và được trân trọng như nhau, không kèm đặc quyền hay cam kết lợi nhuận.
+          </p>
         </div>
-        <div class="m-item">
-          <div class="ico">🚀</div>
-          <div class="t">Đồng hành</div>
-          <div class="s">Duy trì nội dung miễn phí</div>
+      </div>
+
+      <!-- ACCORDION 3: MINH BẠCH -->
+      <div class="lux-section">
+        <button class="lux-header" type="button" onclick="toggleSection(this)">
+          <span class="lux-ico">🛡️</span>
+          <span class="lux-title">
+            Minh bạch &amp; trách nhiệm
+            <span class="lux-sub">Cam kết của kênh</span>
+          </span>
+          <span class="lux-arrow">▾</span>
+        </button>
+        <div class="lux-body">
+          <div class="why-grid">
+            <div class="why-item">
+              <div class="w-ico">✅</div>
+              <div>
+                <div class="w-title">Không bắt buộc</div>
+                <div class="w-desc">Không có nghĩa vụ ủng hộ, không ràng buộc dưới bất kỳ hình thức nào.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="w-ico">✅</div>
+              <div>
+                <div class="w-title">Không hứa hẹn lợi nhuận</div>
+                <div class="w-desc">Kênh không cam kết lợi nhuận, không đưa ra lời khuyên đầu tư cá nhân.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="w-ico">✅</div>
+              <div>
+                <div class="w-title">Không bán sản phẩm tài chính</div>
+                <div class="w-desc">Trang này không bán sản phẩm đầu tư, không huy động vốn.</div>
+              </div>
+            </div>
+            <div class="why-item">
+              <div class="w-ico">✅</div>
+              <div>
+                <div class="w-title">Bảo mật thông tin</div>
+                <div class="w-desc">Thông tin giao dịch chỉ dùng để ghi nhận và cảm ơn.</div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- ACCORDION 4: HƯỚNG DẪN -->
+      <div class="lux-section">
+        <button class="lux-header" type="button" onclick="toggleSection(this)">
+          <span class="lux-ico">📌</span>
+          <span class="lux-title">
+            Hướng dẫn ủng hộ 3 bước
+            <span class="lux-sub">Dành cho người mới</span>
+          </span>
+          <span class="lux-arrow">▾</span>
+        </button>
+        <div class="lux-body">
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-text">Chọn mệnh giá hoặc nhập số tiền. Điền <b>Tên (tuỳ chọn)</b> nếu muốn ghi vào nội dung chuyển khoản.</div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-text">Mở app ngân hàng bất kỳ → quét mã QR hoặc bấm <b>Copy lệnh CK</b> để chuyển khoản thủ công.</div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-text">Kiểm tra lại số tiền và nội dung trước khi xác nhận. Cảm ơn bạn đã đồng hành! 🙏</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vip-quote">
+        <div class="q-mark">“</div>
+        <div class="q-text">
+          Quan sát dòng tiền — quản trị rủi ro — ra quyết định tỉnh táo.<br />
+          <b>Nội dung chỉ mang tính tham khảo, không phải lời khuyên đầu tư.</b>
+        </div>
+        <div class="q-sign">— GIẢI MÃ DÒNG TIỀN • @kinhte.toancau99</div>
       </div>
 
       <p class="quote">
@@ -655,6 +1138,15 @@
         <b>“Hiểu dòng tiền — làm chủ cuộc chơi.”</b>
       </p>
     </section>
+
+    <footer class="footer">
+      <div class="line"></div>
+      <b>GIẢI MÃ DÒNG TIỀN</b><br />
+      Kiến thức • Phân tích • Góc nhìn thị trường<br />
+      TikTok: @kinhte.toancau99<br />
+      <div class="line"></div>
+      Nội dung mang tính tham khảo • Không phải lời khuyên đầu tư
+    </footer>
   </main>
 
   <div class="toast" id="toast">Đã copy!</div>
@@ -669,7 +1161,6 @@
     let currentAmount = 100000;
 
     const qrImg = document.getElementById("qrImg");
-    const qrWrap = document.getElementById("qrWrap");
     const qrFallback = document.getElementById("qrFallback");
     const qrAmountText = document.getElementById("qrAmountText");
     const amountLabel = document.getElementById("amountLabel");
@@ -677,6 +1168,10 @@
     const customAmountInput = document.getElementById("customAmount");
     const donorNameInput = document.getElementById("donorName");
     const chips = document.querySelectorAll(".chip");
+
+    const tierBadge = document.getElementById("tierBadge");
+    const tierTitle = document.getElementById("tierTitle");
+    const tierMsg = document.getElementById("tierMsg");
 
     function formatVND(n) {
       if (!n || n <= 0) return "0 ₫";
@@ -695,9 +1190,75 @@
         .slice(0, 36);
     }
 
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
     function getMemo() {
       const name = normalizeText(donorNameInput.value || "");
       return name ? `${name} ${BASE_MEMO}` : BASE_MEMO;
+    }
+
+    function getTier(amount) {
+      if (amount >= 500000) {
+        return {
+          badge: "🌟 Lời cảm ơn đặc biệt",
+          title: "Trân trọng",
+          msg: "Kênh xin ghi nhận và trân trọng tấm lòng của bạn vì sự đồng hành lớn lao này."
+        };
+      }
+      if (amount >= 200000) {
+        return {
+          badge: "🤝 Người đồng hành bền bỉ",
+          title: "Ghi nhận",
+          msg: "Cảm ơn bạn đã dành sự ủng hộ đáng kể để kênh tiếp tục duy trì nội dung miễn phí."
+        };
+      }
+      if (amount >= 100000) {
+        return {
+          badge: "☕ Nhà tài trợ nội dung",
+          title: "Cảm ơn",
+          msg: "Cảm ơn bạn đã góp phần duy trì hoạt động của kênh. Mọi sự đồng hành đều được trân trọng."
+        };
+      }
+      if (amount >= 50000) {
+        return {
+          badge: "📖 Người bạn mời cà phê",
+          title: "Tự nguyện",
+          msg: "Cảm ơn bạn đã ủng hộ. Chúc bạn nhiều sức khỏe và những quyết định sáng suốt."
+        };
+      }
+      if (amount >= 20000) {
+        return {
+          badge: "☕ Một ly cà phê tri thức",
+          title: "Cảm ơn",
+          msg: "Cảm ơn bạn đã ghé và ủng hộ. Mỗi sự động viên đều có ý nghĩa với kênh."
+        };
+      }
+      return {
+        badge: "🙏 Lời cảm ơn chân thành",
+        title: "Tự nguyện",
+        msg: "Dù ủng hộ hay chỉ ghé đọc, kênh đều trân trọng sự hiện diện của bạn."
+      };
+    }
+
+    const FLATTER_TOASTS = [
+      "Đã ghi nhận mệnh giá bạn chọn.",
+      "Cảm ơn bạn đã đồng hành!",
+      "Số tiền đã cập nhật trên mã QR.",
+      "Mọi ủng hộ đều tự nguyện và được trân trọng."
+    ];
+
+    function updateFlatter(amount) {
+      const tier = getTier(amount);
+      const rawName = donorNameInput.value.trim();
+      const displayName = rawName ? escapeHtml(rawName) : "Quý vị";
+
+      tierBadge.textContent = tier.badge;
+      tierTitle.textContent = tier.title;
+      tierMsg.innerHTML = `Cảm ơn <b>${displayName}</b> đã ghé trang. ${tier.msg}`;
     }
 
     function buildQrUrl(amount, useBin = false) {
@@ -713,9 +1274,7 @@
       qrAmountText.textContent = formatVND(currentAmount);
       amountLabel.textContent = currentAmount > 0 ? formatVND(currentAmount) : "Không ghi số tiền";
       memoDisplay.textContent = getMemo();
-
-      qrWrap.classList.add("flash");
-      setTimeout(() => qrWrap.classList.remove("flash"), 180);
+      updateFlatter(currentAmount);
 
       qrFallback.style.display = "none";
       qrImg.style.display = "block";
@@ -733,7 +1292,6 @@
       }
     }
 
-    // Bấm chọn mệnh giá
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
         chips.forEach((c) => c.classList.remove("active"));
@@ -741,34 +1299,33 @@
         const amt = Number(chip.dataset.amount);
         customAmountInput.value = amt;
         updateUI(amt);
+        confettiBurst();
+        showToast(FLATTER_TOASTS[Math.floor(Math.random() * FLATTER_TOASTS.length)]);
       });
     });
 
-    // Nhập số tiền tùy chỉnh
     customAmountInput.addEventListener("input", () => {
       chips.forEach((c) => c.classList.remove("active"));
       const val = Number(customAmountInput.value);
       updateUI(val > 0 ? val : 0);
     });
 
-    // Nhập tên người ủng hộ
     let nameTimer;
     donorNameInput.addEventListener("input", () => {
       clearTimeout(nameTimer);
-      nameTimer = setTimeout(() => updateUI(currentAmount), 260);
+      nameTimer = setTimeout(() => updateUI(currentAmount), 200);
     });
 
-    // Copy STK
     function copyStk() {
-      copyText(ACCOUNT_NO, "Đã copy STK: 0359220504");
+      copyText(ACCOUNT_NO, "Đã copy số tài khoản!");
+      confettiBurst();
     }
 
-    // Copy nội dung CK
     function copyMemo() {
-      copyText(getMemo(), "Đã copy nội dung CK!");
+      copyText(getMemo(), "Đã copy nội dung chuyển khoản!");
+      confettiBurst();
     }
 
-    // Copy toàn bộ lệnh chuyển khoản
     function copyAllTransfer() {
       const text =
         `NGAN HANG: VPBank\n` +
@@ -777,25 +1334,24 @@
         `SO TIEN: ${formatVND(currentAmount)}\n` +
         `NOI DUNG: ${getMemo()}`;
       copyText(text, "Đã copy đầy đủ lệnh chuyển khoản!");
+      confettiBurst();
     }
 
-    // Chia sẻ trang
     async function sharePage() {
       const url = window.location.href;
       if (navigator.share) {
         try {
           await navigator.share({
             title: "Ủng hộ — Giải Mã Dòng Tiền",
-            text: "Cổng ủng hộ kênh Giải Mã Dòng Tiền (@kinhte.toancau99)",
+            text: "Trang ủng hộ tự nguyện kênh Giải Mã Dòng Tiền (@kinhte.toancau99)",
             url
           });
           return;
         } catch (e) {}
       }
-      copyText(url, "Đã copy link trang để chia sẻ!");
+      copyText(url, "Đã copy link trang!");
     }
 
-    // Hàm copy text tổng quát
     function copyText(text, msg) {
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(() => showToast(msg));
@@ -818,10 +1374,61 @@
       t.textContent = msg;
       t.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 1700);
     }
 
-    // Khởi chạy mặc định 100.000đ
+    const CONFETTI_COLORS = ["#e8c56b", "#ffe6b0", "#10d98a", "#ff3b5c", "#ffffff"];
+
+    function confettiBurst() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("span");
+        el.className = "confetti";
+        el.style.left = cx + "px";
+        el.style.top = cy + "px";
+        el.style.background = CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 120 + 45;
+        el.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+        el.style.setProperty("--dy", Math.sin(angle) * dist + 65 + "px");
+        el.style.setProperty("--rot", Math.random() * 500 + "deg");
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1000);
+      }
+    }
+
+    /* ===== ACCORDION ===== */
+    function toggleSection(btn) {
+      const section = btn.parentElement;
+      section.classList.toggle("open");
+      syncToggleAllLabel();
+    }
+
+    function toggleAll() {
+      const sections = document.querySelectorAll(".lux-section");
+      const anyClosed = Array.from(sections).some((s) => !s.classList.contains("open"));
+      sections.forEach((s) => {
+        if (anyClosed) s.classList.add("open");
+        else s.classList.remove("open");
+      });
+      syncToggleAllLabel();
+    }
+
+    function syncToggleAllLabel() {
+      const sections = document.querySelectorAll(".lux-section");
+      const anyClosed = Array.from(sections).some((s) => !s.classList.contains("open"));
+      const icon = document.getElementById("toggleAllIcon");
+      const text = document.getElementById("toggleAllText");
+      if (anyClosed) {
+        icon.textContent = "▾";
+        text.textContent = "Mở tất cả các mục";
+      } else {
+        icon.textContent = "▴";
+        text.textContent = "Thu gọn tất cả";
+      }
+    }
+
     customAmountInput.value = 100000;
     updateUI(100000);
   </script>
