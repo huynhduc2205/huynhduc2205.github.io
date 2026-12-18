@@ -16,13 +16,16 @@
   <meta property="og:image" content="https://huynhduc2205.github.io/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Favicon: Logo vàng trên nền đen -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306080D'/%3E%3Cpath d='M20 44V30c0-3 2-5 5-5s5 2 5 5v14M34 44V22c0-3 2-5 5-5s5 2 5 5v22M12 44c2-6 6-10 12-12M52 20c-2 6-6 10-12 12' fill='none' stroke='%23E8C56B' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- Favicon: Logo kênh -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 
   <!-- Fonts: Serif báo tài chính + Sans sạch -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,900;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://img.vietqr.io" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Serif:wght@700;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -44,7 +47,7 @@
       --on-gold: #1B1405;
       --border: rgba(255, 255, 255, 0.09);
       --border-soft: rgba(255, 255, 255, 0.07);
-      --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-serif: "Noto Serif", Georgia, "Times New Roman", serif;
       --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
@@ -61,6 +64,7 @@
       padding-bottom: 40px;
     }
 
+    /* Nền ánh sáng rất nhẹ, tĩnh */
     .page-bg {
       position: fixed;
       inset: 0;
@@ -127,8 +131,8 @@
     .logo-box {
       width: 64px;
       height: 64px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #1a140a, #080a0f);
+      border-radius: 50%;
+      background: #05070c;
       border: 1px solid var(--gold-line);
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 20px rgba(232, 197, 107, 0.14);
       display: grid;
@@ -143,29 +147,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      position: relative;
-      z-index: 1;
-    }
-
-    .logo-box .logo-fallback {
-      position: relative;
-      z-index: 1;
-    }
-
-    .logo-box::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
-      transform: translateX(-130%);
-      animation: logoShine 5.5s ease-in-out infinite;
-    }
-
-    @keyframes logoShine {
-      0%, 55% { transform: translateX(-130%); }
-      75%, 100% { transform: translateX(130%); }
     }
 
     .brand-text h1 {
@@ -179,6 +160,9 @@
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      /* Chừa chỗ phía trên để dấu chồng tiếng Việt (Ề, Ậ…) không bị background-clip:text cắt mất */
+      padding-top: 5px;
+      margin-top: -5px;
     }
 
     .brand-text .handle {
@@ -422,15 +406,45 @@
     }
 
     .qr-wrap {
+      position: relative;
       background: #ffffff;
       border-radius: 18px;
       padding: 13px;
       width: 278px;
       max-width: 77vw;
-      transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
-    .qr-wrap.fade { opacity: 0.45; transform: scale(0.985); }
+    /* Lớp phủ khi đang tạo QR mới: che hoàn toàn QR cũ để tránh quét nhầm */
+    .qr-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: #ffffff;
+      color: #1f2937;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .qr-wrap.loading .qr-loading { display: flex; }
+
+    .qr-spinner {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid rgba(6, 8, 13, 0.12);
+      border-top-color: #C79A36;
+      animation: qrSpin 0.8s linear infinite;
+    }
+
+    @keyframes qrSpin { to { transform: rotate(360deg); } }
 
     .qr-wrap img {
       width: 100%;
@@ -705,6 +719,7 @@
       padding: 0 14px 15px;
     }
 
+    /* Nội dung trong accordion */
     .acc-list { display: grid; gap: 8px; }
 
     .acc-item {
@@ -866,14 +881,15 @@
       border: 1px solid var(--gold);
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
       padding: 11px 18px;
-      border-radius: 999px;
       font-size: 12.5px;
       font-weight: 800;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s, transform 0.22s;
       z-index: 99;
-      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      border-radius: 18px;
     }
 
     .toast.show {
@@ -896,6 +912,16 @@
       100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--rot)); opacity: 0; }
     }
 
+    /* ================= LAYOUT ================= */
+    .desktop-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Mobile: thẻ ủng hộ (QR/STK) lên trước, phần giới thiệu ở dưới */
+    .donate-col { order: -1; }
+
     /* ================= DESKTOP > 768px ================= */
     @media (min-width: 768px) {
       .wrap { max-width: 1020px; padding: 22px 22px 0; }
@@ -909,6 +935,7 @@
       }
 
       .donate-col {
+        order: 0;
         position: sticky;
         top: 46px;
       }
@@ -922,9 +949,14 @@
       .brand { margin-bottom: 16px; }
     }
 
+    @media (max-width: 350px) {
+      .brand-text h1 { font-size: 17.5px; letter-spacing: 0.3px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .ticker { animation: none; }
-      .logo-box::after { animation: none; }
+      .qr-spinner { animation: none; }
+      .confetti { display: none; }
     }
   </style>
 </head>
@@ -951,19 +983,7 @@
     <!-- [2] HEADER THƯƠNG HIỆU -->
     <header class="brand">
       <div class="logo-box">
-        <!-- Ảnh avatar thật từ TikTok; nếu lỗi thì fallback về SVG 3 cột dòng tiền -->
-        <img
-          src="https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/88bc8b9015ba72ac341b259684059865~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=882360f2&x-expires=1797739200&x-signature=cYdz5v7a3ufp1fS2mLrXM1stOa8%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=sg1"
-          alt="Logo Giải Mã Dòng Tiền"
-          referrerpolicy="no-referrer"
-          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
-        />
-        <!-- Fallback SVG -->
-        <svg id="logoFallback" class="logo-fallback" style="display:none;" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <path d="M11 29V21c0-2.2 1.6-3.8 3.6-3.8s3.6 1.6 3.6 3.8v8" stroke="#E8C56B" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M20.2 29V14c0-2.2 1.6-3.8 3.6-3.8s3.6 1.6 3.6 3.8v15" stroke="#FFE9B0" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M6.5 29c1.5-4 4.2-6.6 8.2-7.8M33.5 13c-1.5 4-4.2 6.6-8.2 7.8" stroke="#E8C56B" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
+        <img src="logo.jpg" alt="Logo Giải Mã Dòng Tiền" width="64" height="64" />
       </div>
       <div class="brand-text">
         <h1>GIẢI MÃ DÒNG TIỀN</h1>
@@ -1094,43 +1114,8 @@
             <span class="lux-arrow">▾</span>
           </button>
           <div class="lux-body">
-            <div class="acc-list">
-              <div class="acc-item">
-                <span class="acc-ico"><svg viewBox="0 0 24 24"><path d="M4 8h13v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><path d="M17 10h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-2"/></svg></span>
-                <div>
-                  <div class="acc-title">Một ly cà phê <span class="acc-amt">20.000 ₫</span></div>
-                  <div class="acc-desc">Lời cảm ơn chân thành vì đã ghé đọc và lắng nghe.</div>
-                </div>
-              </div>
-              <div class="acc-item">
-                <span class="acc-ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M8 7h8M8 11h6"/></svg></span>
-                <div>
-                  <div class="acc-title">Thêm thời gian biên tập <span class="acc-amt">50.000 ₫</span></div>
-                  <div class="acc-desc">Góp phần hỗ trợ thời gian kiểm chứng và chuẩn bị nội dung.</div>
-                </div>
-              </div>
-              <div class="acc-item">
-                <span class="acc-ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-9c-1.4-3.4 1-6.5 4.4-6.5 2 0 3.6 1 4.6 2.5 1-1.5 2.6-2.5 4.6-2.5C20 4.5 22.4 7.6 21 11c-2 4.7-9 9-9 9z"/></svg></span>
-                <div>
-                  <div class="acc-title">Đồng hành duy trì nội dung <span class="acc-amt">100.000 ₫</span></div>
-                  <div class="acc-desc">Giúp kênh duy trì nội dung miễn phí ổn định hơn.</div>
-                </div>
-              </div>
-              <div class="acc-item">
-                <span class="acc-ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-9c-1.4-3.4 1-6.5 4.4-6.5 2 0 3.6 1 4.6 2.5 1-1.5 2.6-2.5 4.6-2.5C20 4.5 22.4 7.6 21 11c-2 4.7-9 9-9 9z"/></svg></span>
-                <div>
-                  <div class="acc-title">Người bạn lớn của kênh <span class="acc-amt">200.000 ₫</span></div>
-                  <div class="acc-desc">Sự hỗ trợ đáng kể để kênh tiếp tục hoạt động và cải thiện chất lượng.</div>
-                </div>
-              </div>
-              <div class="acc-item">
-                <span class="acc-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/></svg></span>
-                <div>
-                  <div class="acc-title">Ủng hộ đặc biệt <span class="acc-amt">500.000 ₫ trở lên</span></div>
-                  <div class="acc-desc">Xin trân trọng cảm ơn sự đồng hành lớn lao này.</div>
-                </div>
-              </div>
-            </div>
+            <!-- Render từ mảng TIERS trong JS để đồng bộ với flatter box -->
+            <div class="acc-list" id="tierList"></div>
             <p class="acc-note">
               Các mức trên chỉ mang tính gợi ý tham khảo. Mọi khoản ủng hộ đều tự nguyện và được trân trọng như nhau, không kèm đặc quyền hay cam kết lợi nhuận.
             </p>
@@ -1225,7 +1210,7 @@
         <section class="card">
           <!-- [3.1] BADGE ROW -->
           <div class="badge-row">
-            <span class="pill green">● VietQR Online</span>
+            <span class="pill green">● VietQR tự động</span>
             <span class="pill">VPBank</span>
             <span class="pill gold">Napas 247</span>
             <span class="pill">Tự nguyện 100%</span>
@@ -1236,12 +1221,12 @@
             <div class="tier-head">
               <span class="tier-badge" id="tierBadge">
                 <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.3-9-9c-1.4-3.4 1-6.5 4.4-6.5 2 0 3.6 1 4.6 2.5 1-1.5 2.6-2.5 4.6-2.5C20 4.5 22.4 7.6 21 11c-2 4.7-9 9-9 9z"/></svg>
-                <span>Lời cảm ơn chân thành</span>
+                <span>Đồng hành duy trì nội dung</span>
               </span>
               <span class="tier-title" id="tierTitle">Cảm ơn</span>
             </div>
             <div class="tier-msg" id="tierMsg">
-              Cảm ơn <b>Quý vị</b> đã ghé trang. Mỗi sự đồng hành đều là động lực để kênh tiếp tục chia sẻ nội dung miễn phí.
+              Cảm ơn <b>Quý vị</b> đã ghé trang. Giúp kênh duy trì nội dung miễn phí ổn định hơn.
             </div>
           </div>
 
@@ -1264,22 +1249,25 @@
           <div class="input-row">
             <div class="input-box">
               <span>Số tiền</span>
-              <input id="customAmount" type="number" min="0" step="1000" placeholder="Tự nhập..." inputmode="numeric" />
+              <input id="customAmount" type="text" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="Tự nhập..." aria-label="Số tiền ủng hộ (VNĐ)" />
             </div>
             <div class="input-box">
               <span>Tên (tuỳ chọn)</span>
-              <input id="donorName" type="text" maxlength="24" placeholder="Nickname..." />
+              <input id="donorName" type="text" maxlength="24" autocomplete="off" placeholder="Nickname..." aria-label="Tên hiển thị (tuỳ chọn)" />
             </div>
           </div>
 
           <!-- [3.5] MÃ QR -->
           <div class="qr-stage">
-            <div class="qr-wrap" id="qrWrap">
+            <div class="qr-wrap" id="qrWrap" aria-busy="false">
+              <div class="qr-loading" id="qrLoading" role="status" aria-live="polite">
+                <span class="qr-spinner" aria-hidden="true"></span>
+                <span>Đang tạo mã QR…</span>
+              </div>
               <img
                 id="qrImg"
-                src="https://img.vietqr.io/image/VPB-0359220504-compact2.png?amount=100000&addInfo=Ung%20ho%20Giai%20Ma%20Dong%20Tien&accountName=HUYNH%20DUC"
+                src="https://img.vietqr.io/image/VPB-0359220504-compact2.png?amount=100000&amp;addInfo=Ung%20ho%20Giai%20Ma%20Dong%20Tien&amp;accountName=HUYNH%20DUC"
                 alt="Mã QR VietQR VPBank - HUYNH DUC - 0359220504"
-                onerror="qrError()"
               />
               <div id="qrFallback" class="qr-fallback" style="display:none;">
                 Không tải được mã QR trực tiếp.<br />
@@ -1373,13 +1361,43 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Đã copy!</div>
 
   <script>
+    /* ================= CONFIG DỮ LIỆU THẬT ================= */
     const BANK_ID = "VPB";
     const BANK_BIN = "970432";
     const ACCOUNT_NO = "0359220504";
     const ACCOUNT_NAME = "HUYNH DUC";
     const BASE_MEMO = "Ung ho Giai Ma Dong Tien";
+    const MAX_AMOUNT = 1000000000; // 1 tỷ ₫
+    const QR_DEBOUNCE_MS = 250;
+
+    /* Nguồn dữ liệu duy nhất cho các mức đồng hành (accordion + flatter box) */
+    const ICONS = {
+      cup: '<path d="M4 8h13v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8z"/><path d="M17 10h2a2 2 0 0 1 2 2v1a2 2 0 0 1-2 2h-2"/>',
+      book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5z"/><path d="M8 7h8M8 11h6"/>',
+      heart: '<path d="M12 20s-7-4.3-9-9c-1.4-3.4 1-6.5 4.4-6.5 2 0 3.6 1 4.6 2.5 1-1.5 2.6-2.5 4.6-2.5C20 4.5 22.4 7.6 21 11c-2 4.7-9 9-9 9z"/>',
+      star: '<path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3z"/>'
+    };
+
+    const TIERS = [
+      { min: 20000, label: "Một ly cà phê", title: "Cảm ơn", amountText: "20.000 ₫", icon: ICONS.cup, desc: "Lời cảm ơn chân thành vì đã ghé đọc và lắng nghe." },
+      { min: 50000, label: "Thêm thời gian biên tập", title: "Cảm ơn", amountText: "50.000 ₫", icon: ICONS.book, desc: "Góp phần hỗ trợ thời gian kiểm chứng và chuẩn bị nội dung." },
+      { min: 100000, label: "Đồng hành duy trì nội dung", title: "Cảm ơn", amountText: "100.000 ₫", icon: ICONS.heart, desc: "Giúp kênh duy trì nội dung miễn phí ổn định hơn." },
+      { min: 200000, label: "Người bạn lớn của kênh", title: "Ghi nhận", amountText: "200.000 ₫", icon: ICONS.heart, desc: "Sự hỗ trợ đáng kể để kênh tiếp tục hoạt động và cải thiện chất lượng." },
+      { min: 500000, label: "Ủng hộ đặc biệt", title: "Ghi nhận", amountText: "500.000 ₫ trở lên", icon: ICONS.star, desc: "Xin trân trọng cảm ơn sự đồng hành lớn lao này." }
+    ];
+
+    const DEFAULT_TIER = {
+      label: "Lời cảm ơn chân thành",
+      title: "Tự nguyện",
+      desc: "Dù ủng hộ hay chỉ ghé đọc, kênh đều trân trọng sự hiện diện của bạn."
+    };
 
     let currentAmount = 100000;
+    let qrSeq = 0;
+    let qrTimer = null;
+    let qrTargetUrl = "";
+    let qrShownUrl = "";
+    let qrFailed = false;
 
     const qrImg = document.getElementById("qrImg");
     const qrWrap = document.getElementById("qrWrap");
@@ -1398,6 +1416,18 @@
     function formatVND(n) {
       if (!n || n <= 0) return "0 ₫";
       return Number(n).toLocaleString("vi-VN") + " ₫";
+    }
+
+    /* Ô số tiền: chỉ nhận chữ số, format 100.000 khi gõ, tối đa 1 tỷ */
+    function parseAmountInput(raw) {
+      const digits = String(raw).replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+      if (!digits) return 0;
+      const val = Math.min(Number(digits), MAX_AMOUNT);
+      return Number.isFinite(val) ? Math.floor(val) : 0;
+    }
+
+    function formatAmountInput(n) {
+      return n > 0 ? Number(n).toLocaleString("vi-VN") : "";
     }
 
     function normalizeText(str) {
@@ -1423,47 +1453,27 @@
       return name ? `${name} ${BASE_MEMO}` : BASE_MEMO;
     }
 
+    /* Mức đồng hành: lấy từ TIERS, khớp đúng nhãn hiển thị trong accordion */
     function getTier(amount) {
-      if (amount >= 500000) {
-        return {
-          badge: "Lời cảm ơn đặc biệt",
-          title: "Ghi nhận",
-          msg: "Xin trân trọng cảm ơn sự đồng hành lớn lao này."
-        };
+      for (let i = TIERS.length - 1; i >= 0; i--) {
+        if (amount >= TIERS[i].min) {
+          return { badge: TIERS[i].label, title: TIERS[i].title, msg: TIERS[i].desc };
+        }
       }
-      if (amount >= 200000) {
-        return {
-          badge: "Người đồng hành bền bỉ",
-          title: "Ghi nhận",
-          msg: "Sự hỗ trợ đáng kể để kênh tiếp tục hoạt động và cải thiện chất lượng."
-        };
-      }
-      if (amount >= 100000) {
-        return {
-          badge: "Nhà tài trợ nội dung",
-          title: "Cảm ơn",
-          msg: "Giúp kênh duy trì nội dung miễn phí ổn định hơn."
-        };
-      }
-      if (amount >= 50000) {
-        return {
-          badge: "Người bạn mời cà phê",
-          title: "Cảm ơn",
-          msg: "Góp phần hỗ trợ thời gian kiểm chứng và chuẩn bị nội dung."
-        };
-      }
-      if (amount >= 20000) {
-        return {
-          badge: "Một ly cà phê tri thức",
-          title: "Cảm ơn",
-          msg: "Lời cảm ơn chân thành vì đã ghé đọc và lắng nghe."
-        };
-      }
-      return {
-        badge: "Lời cảm ơn chân thành",
-        title: "Tự nguyện",
-        msg: "Dù ủng hộ hay chỉ ghé đọc, kênh đều trân trọng sự hiện diện của bạn."
-      };
+      return { badge: DEFAULT_TIER.label, title: DEFAULT_TIER.title, msg: DEFAULT_TIER.desc };
+    }
+
+    function renderTiers() {
+      const list = document.getElementById("tierList");
+      if (!list) return;
+      list.innerHTML = TIERS.map((t) => `
+        <div class="acc-item">
+          <span class="acc-ico" aria-hidden="true"><svg viewBox="0 0 24 24">${t.icon}</svg></span>
+          <div>
+            <div class="acc-title">${t.label} <span class="acc-amt">${t.amountText}</span></div>
+            <div class="acc-desc">${t.desc}</div>
+          </div>
+        </div>`).join("");
     }
 
     const TOAST_MESSAGES = [
@@ -1485,82 +1495,145 @@
 
     function buildQrUrl(amount, useBin = false) {
       const bank = useBin ? BANK_BIN : BANK_ID;
-      const memo = encodeURIComponent(getMemo());
-      const accName = encodeURIComponent(ACCOUNT_NAME);
-      const amt = amount > 0 ? `&amount=${amount}` : "";
-      return `https://img.vietqr.io/image/${bank}-${ACCOUNT_NO}-compact2.png?${amt}&addInfo=${memo}&accountName=${accName}&t=${Date.now()}`;
+      const query = [];
+      if (amount > 0) query.push(`amount=${amount}`);
+      query.push(`addInfo=${encodeURIComponent(getMemo())}`);
+      query.push(`accountName=${encodeURIComponent(ACCOUNT_NAME)}`);
+      return `https://img.vietqr.io/image/${bank}-${ACCOUNT_NO}-compact2.png?${query.join("&")}`;
     }
 
-    function updateUI(amount) {
-      currentAmount = Number(amount) || 0;
+    function setQrLoading(on) {
+      qrWrap.classList.toggle("loading", on);
+      qrWrap.setAttribute("aria-busy", on ? "true" : "false");
+    }
+
+    function showQrFallback() {
+      qrImg.style.display = "none";
+      qrFallback.style.display = "block";
+      setQrLoading(false);
+    }
+
+    /* Tải QR mới xong mới gỡ lớp phủ, tránh để lộ QR cũ (sai số tiền) */
+    function startQrLoad(desiredUrl, amount) {
+      const seq = ++qrSeq;
+      qrTargetUrl = desiredUrl;
+
+      const attempt = (url, useBin) => {
+        const onLoad = () => {
+          cleanup();
+          if (seq !== qrSeq || qrTargetUrl !== desiredUrl) return;
+          qrShownUrl = desiredUrl;
+          qrFailed = false;
+          qrImg.style.display = "block";
+          qrFallback.style.display = "none";
+          setQrLoading(false);
+        };
+        const onError = () => {
+          cleanup();
+          if (seq !== qrSeq || qrTargetUrl !== desiredUrl) return;
+          if (!useBin) {
+            attempt(buildQrUrl(amount, true), true);
+          } else {
+            qrShownUrl = "";
+            qrFailed = true;
+            showQrFallback();
+          }
+        };
+        const cleanup = () => {
+          qrImg.removeEventListener("load", onLoad);
+          qrImg.removeEventListener("error", onError);
+        };
+        qrImg.addEventListener("load", onLoad);
+        qrImg.addEventListener("error", onError);
+        setQrLoading(true);
+        qrImg.style.display = "block";
+        qrFallback.style.display = "none";
+        qrImg.src = url;
+      };
+
+      attempt(desiredUrl, false);
+    }
+
+    function refreshUI(qrDelay = QR_DEBOUNCE_MS) {
       qrAmountText.textContent = currentAmount > 0 ? formatVND(currentAmount) : "Không ghi số tiền";
       amountLabel.textContent = currentAmount > 0 ? formatVND(currentAmount) : "Không ghi số tiền";
       memoDisplay.textContent = getMemo();
       updateFlatter(currentAmount);
 
-      qrWrap.classList.add("fade");
-      setTimeout(() => {
-        qrFallback.style.display = "none";
-        qrImg.style.display = "block";
-        qrImg.dataset.retried = "";
-        qrImg.src = buildQrUrl(currentAmount, false);
-        qrWrap.classList.remove("fade");
-      }, 110);
-    }
+      const desired = buildQrUrl(currentAmount, false);
+      clearTimeout(qrTimer);
 
-    function qrError() {
-      if (!qrImg.dataset.retried) {
-        qrImg.dataset.retried = "1";
-        qrImg.src = buildQrUrl(currentAmount, true);
+      const srcMatches = qrImg.getAttribute("src") === desired;
+      const alreadyLoading = qrTargetUrl === desired && srcMatches && !qrFailed;
+      if (!qrFailed && srcMatches && (qrShownUrl === desired || alreadyLoading)) {
+        qrTargetUrl = desired; // hủy mọi lượt tải dở của mệnh giá khác
+        if (qrShownUrl === desired) setQrLoading(false);
+        return;
+      }
+
+      qrTargetUrl = desired;
+      setQrLoading(true);
+      if (qrDelay <= 0) {
+        startQrLoad(desired, currentAmount);
       } else {
-        qrImg.style.display = "none";
-        qrFallback.style.display = "block";
+        qrTimer = setTimeout(() => startQrLoad(desired, currentAmount), qrDelay);
       }
     }
 
+    function syncChipSelection(amount) {
+      chips.forEach((chip) => {
+        const isActive = Number(chip.dataset.amount) === amount;
+        chip.classList.toggle("active", isActive);
+        chip.setAttribute("aria-pressed", isActive ? "true" : "false");
+      });
+    }
+
+    /* Chọn mệnh giá */
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
-        chips.forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
         const amt = Number(chip.dataset.amount);
-        customAmountInput.value = amt;
-        updateUI(amt);
+        customAmountInput.value = formatAmountInput(amt);
+        currentAmount = amt;
+        syncChipSelection(amt);
+        refreshUI(0);
         confettiBurst();
         showToast(TOAST_MESSAGES[Math.floor(Math.random() * TOAST_MESSAGES.length)]);
       });
     });
 
+    /* Nhập số tiền tay: format ngay khi gõ, chỉ tạo lại QR sau khi ngừng gõ */
     customAmountInput.addEventListener("input", () => {
-      chips.forEach((c) => c.classList.remove("active"));
-      const val = Number(customAmountInput.value);
-      updateUI(val > 0 ? val : 0);
+      const amount = parseAmountInput(customAmountInput.value);
+      const formatted = formatAmountInput(amount);
+      if (customAmountInput.value !== formatted) customAmountInput.value = formatted;
+      currentAmount = amount;
+      syncChipSelection(amount);
+      refreshUI();
     });
 
-    let nameTimer;
+    /* Nhập tên: chữ cập nhật ngay, QR debounce 250ms */
     donorNameInput.addEventListener("input", () => {
-      clearTimeout(nameTimer);
-      nameTimer = setTimeout(() => updateUI(currentAmount), 200);
+      refreshUI();
     });
 
+    /* Copy */
     function copyStk() {
-      copyText(ACCOUNT_NO, "Đã copy số tài khoản!");
-      confettiBurst();
+      copyText(ACCOUNT_NO, "Đã copy số tài khoản!", confettiBurst);
     }
 
     function copyMemo() {
-      copyText(getMemo(), "Đã copy nội dung chuyển khoản!");
-      confettiBurst();
+      copyText(getMemo(), "Đã copy nội dung chuyển khoản!", confettiBurst);
     }
 
     function copyAllTransfer() {
+      const amountText = currentAmount > 0 ? formatVND(currentAmount) : "Khong ghi so tien";
       const text =
         `NGAN HANG: VPBank\n` +
         `CHU TAI KHOAN: ${ACCOUNT_NAME}\n` +
         `SO TAI KHOAN: ${ACCOUNT_NO}\n` +
-        `SO TIEN: ${formatVND(currentAmount)}\n` +
+        `SO TIEN: ${amountText}\n` +
         `NOI DUNG: ${getMemo()}`;
-      copyText(text, "Đã copy đầy đủ lệnh chuyển khoản!");
-      confettiBurst();
+      copyText(text, "Đã copy đầy đủ lệnh chuyển khoản!", confettiBurst);
     }
 
     async function sharePage() {
@@ -1573,25 +1646,49 @@
             url
           });
           return;
-        } catch (e) {}
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
       }
       copyText(url, "Đã copy link trang!");
     }
 
-    function copyText(text, msg) {
+    function copyText(text, msg, onSuccess) {
+      const finish = (ok) => {
+        if (ok) {
+          showToast(msg);
+          if (typeof onSuccess === "function") onSuccess();
+        } else {
+          showToast("Không copy được, vui lòng copy thủ công.");
+        }
+      };
       if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => showToast(msg));
+        navigator.clipboard.writeText(text).then(() => finish(true), () => fallbackCopy(text, finish));
       } else {
+        fallbackCopy(text, finish);
+      }
+    }
+
+    function fallbackCopy(text, done) {
+      let ok = false;
+      try {
         const ta = document.createElement("textarea");
         ta.value = text;
+        ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.left = "0";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
+        ta.focus();
         ta.select();
-        document.execCommand("copy");
+        ta.setSelectionRange(0, ta.value.length);
+        ok = document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast(msg);
+      } catch (e) {
+        ok = false;
       }
+      done(ok);
     }
 
     let toastTimer;
@@ -1603,9 +1700,11 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 1700);
     }
 
+    /* Confetti 16 hạt: vàng, vàng sáng, xanh ngọc, đỏ nhạt, trắng */
     const CONFETTI_COLORS = ["#E8C56B", "#FFE9B0", "#10D98A", "#F87171", "#FFFFFF"];
 
     function confettiBurst() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const cx = window.innerWidth / 2;
       const cy = window.innerHeight / 2;
       for (let i = 0; i < 16; i++) {
@@ -1624,6 +1723,7 @@
       }
     }
 
+    /* Accordion */
     function toggleSection(btn) {
       btn.parentElement.classList.toggle("open");
       syncToggleAllLabel();
@@ -1643,8 +1743,62 @@
       document.getElementById("toggleAllText").textContent = anyClosed ? "Mở tất cả các mục" : "Thu gọn tất cả";
     }
 
-    customAmountInput.value = 100000;
-    updateUI(100000);
+    /* Khởi chạy: dùng đúng QR đã có sẵn trong HTML, không tải lại lần 2 */
+    function initQr() {
+      const initialUrl = buildQrUrl(currentAmount, false);
+      qrTargetUrl = initialUrl;
+
+      if (qrImg.getAttribute("src") !== initialUrl) {
+        qrShownUrl = "";
+        refreshUI(0);
+        return;
+      }
+
+      if (qrImg.complete) {
+        if (qrImg.naturalWidth > 0) {
+          qrShownUrl = initialUrl;
+          setQrLoading(false);
+        } else {
+          qrShownUrl = "";
+          startQrLoad(initialUrl, currentAmount);
+        }
+        return;
+      }
+
+      setQrLoading(true);
+      const onLoad = () => {
+        cleanup();
+        if (qrTargetUrl !== initialUrl) return;
+        qrShownUrl = initialUrl;
+        qrFailed = false;
+        setQrLoading(false);
+      };
+      const onError = () => {
+        cleanup();
+        if (qrTargetUrl !== initialUrl) return;
+        qrShownUrl = "";
+        startQrLoad(initialUrl, currentAmount);
+      };
+      const cleanup = () => {
+        qrImg.removeEventListener("load", onLoad);
+        qrImg.removeEventListener("error", onError);
+      };
+      qrImg.addEventListener("load", onLoad);
+      qrImg.addEventListener("error", onError);
+    }
+
+    function init() {
+      renderTiers();
+      customAmountInput.value = formatAmountInput(currentAmount);
+      syncChipSelection(currentAmount);
+      qrAmountText.textContent = formatVND(currentAmount);
+      amountLabel.textContent = formatVND(currentAmount);
+      memoDisplay.textContent = getMemo();
+      updateFlatter(currentAmount);
+      initQr();
+    }
+
+    init();
   </script>
 </body>
 </html>
