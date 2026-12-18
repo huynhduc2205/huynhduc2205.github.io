@@ -61,7 +61,6 @@
       padding-bottom: 40px;
     }
 
-    /* Nền ánh sáng rất nhẹ, tĩnh */
     .page-bg {
       position: fixed;
       inset: 0;
@@ -139,10 +138,26 @@
       overflow: hidden;
     }
 
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo-box .logo-fallback {
+      position: relative;
+      z-index: 1;
+    }
+
     .logo-box::after {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 2;
+      pointer-events: none;
       background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
       transform: translateX(-130%);
       animation: logoShine 5.5s ease-in-out infinite;
@@ -690,7 +705,6 @@
       padding: 0 14px 15px;
     }
 
-    /* Nội dung trong accordion */
     .acc-list { display: grid; gap: 8px; }
 
     .acc-item {
@@ -937,8 +951,15 @@
     <!-- [2] HEADER THƯƠNG HIỆU -->
     <header class="brand">
       <div class="logo-box">
-        <!-- Icon 3 cột trừu tượng dòng tiền chảy, KHÔNG vẽ nến -->
-        <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <!-- Ảnh avatar thật từ TikTok; nếu lỗi thì fallback về SVG 3 cột dòng tiền -->
+        <img
+          src="https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/88bc8b9015ba72ac341b259684059865~tplv-tiktokx-cropcenter:1080:1080.jpeg?dr=14579&refresh_token=882360f2&x-expires=1797739200&x-signature=cYdz5v7a3ufp1fS2mLrXM1stOa8%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=81f88b70&idc=sg1"
+          alt="Logo Giải Mã Dòng Tiền"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+        />
+        <!-- Fallback SVG -->
+        <svg id="logoFallback" class="logo-fallback" style="display:none;" width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M11 29V21c0-2.2 1.6-3.8 3.6-3.8s3.6 1.6 3.6 3.8v8" stroke="#E8C56B" stroke-width="2.2" stroke-linecap="round"/>
           <path d="M20.2 29V14c0-2.2 1.6-3.8 3.6-3.8s3.6 1.6 3.6 3.8v15" stroke="#FFE9B0" stroke-width="2.2" stroke-linecap="round"/>
           <path d="M6.5 29c1.5-4 4.2-6.6 8.2-7.8M33.5 13c-1.5 4-4.2 6.6-8.2 7.8" stroke="#E8C56B" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
@@ -1352,7 +1373,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite">Đã copy!</div>
 
   <script>
-    /* ================= CONFIG DỮ LIỆU THẬT ================= */
     const BANK_ID = "VPB";
     const BANK_BIN = "970432";
     const ACCOUNT_NO = "0359220504";
@@ -1403,7 +1423,6 @@
       return name ? `${name} ${BASE_MEMO}` : BASE_MEMO;
     }
 
-    /* Flatter Box theo mệnh giá + tên thật nhập vào, không bịa tên người khác */
     function getTier(amount) {
       if (amount >= 500000) {
         return {
@@ -1499,7 +1518,6 @@
       }
     }
 
-    /* Chọn mệnh giá */
     chips.forEach((chip) => {
       chip.addEventListener("click", () => {
         chips.forEach((c) => c.classList.remove("active"));
@@ -1512,21 +1530,18 @@
       });
     });
 
-    /* Nhập số tiền tay -> bỏ chọn hết chip */
     customAmountInput.addEventListener("input", () => {
       chips.forEach((c) => c.classList.remove("active"));
       const val = Number(customAmountInput.value);
       updateUI(val > 0 ? val : 0);
     });
 
-    /* Nhập tên -> debounce 200ms */
     let nameTimer;
     donorNameInput.addEventListener("input", () => {
       clearTimeout(nameTimer);
       nameTimer = setTimeout(() => updateUI(currentAmount), 200);
     });
 
-    /* Copy */
     function copyStk() {
       copyText(ACCOUNT_NO, "Đã copy số tài khoản!");
       confettiBurst();
@@ -1588,7 +1603,6 @@
       toastTimer = setTimeout(() => t.classList.remove("show"), 1700);
     }
 
-    /* Confetti 16 hạt: vàng, vàng sáng, xanh ngọc, đỏ nhạt, trắng */
     const CONFETTI_COLORS = ["#E8C56B", "#FFE9B0", "#10D98A", "#F87171", "#FFFFFF"];
 
     function confettiBurst() {
@@ -1610,7 +1624,6 @@
       }
     }
 
-    /* Accordion */
     function toggleSection(btn) {
       btn.parentElement.classList.toggle("open");
       syncToggleAllLabel();
@@ -1630,7 +1643,6 @@
       document.getElementById("toggleAllText").textContent = anyClosed ? "Mở tất cả các mục" : "Thu gọn tất cả";
     }
 
-    /* Khởi chạy mặc định 100.000 ₫ theo Brief */
     customAmountInput.value = 100000;
     updateUI(100000);
   </script>
